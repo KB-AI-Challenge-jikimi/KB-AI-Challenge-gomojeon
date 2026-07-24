@@ -1,0 +1,242 @@
+[
+  {
+    "case_id": "C-2023-08912",
+    "product_en": "ELS mis-selling",
+    "classification": "ELS 불완전판매",
+    "facts": "안정추구형으로 분류된 고객에게 원금손실형 ELS를 권유하며 손실 가능성에 대한 설명 없이 '원금 보장에 가깝다'고 안내함. 고객은 계약 체결 6개월 후 기초자산 급락으로 원금의 60%가량 손실을 확인.",
+    "outcome": "partial",
+    "resolution_summary": "적합성 원칙 위반 일부 인정, 배상비율 40% 지급으로 조정 성립",
+    "business_days": 34,
+    "closed_at": "2023-11-03"
+  },
+  {
+    "case_id": "C-2024-01045",
+    "product_en": "ELS mis-selling",
+    "classification": "ELS 불완전판매",
+    "facts": "고령 고객에게 녹인(Knock-In) 구조의 ELS를 판매하면서 상품설명서 없이 구두 설명만 진행. 녹인 발생 후 원금 50% 손실이 확정되자 고객이 설명의무 위반을 주장.",
+    "outcome": "accepted",
+    "resolution_summary": "설명의무 위반 확인, 배상비율 50% 지급",
+    "business_days": 28,
+    "closed_at": "2024-02-14"
+  },
+  {
+    "case_id": "C-2023-07654",
+    "product_en": "ELS mis-selling",
+    "classification": "ELS 불완전판매",
+    "facts": "투자 경험이 전혀 없는 고객에게 위험등급 1등급 ELS를 대량 권유. 녹인 배리어 하락으로 손실 발생 후 고객이 투자성향 확인 절차 누락을 문제 삼음.",
+    "outcome": "accepted",
+    "resolution_summary": "투자성향 확인 절차 미이행 확인, 배상비율 60% 지급",
+    "business_days": 41,
+    "closed_at": "2023-09-21"
+  },
+  {
+    "case_id": "C-2022-04581",
+    "product_en": "ELS mis-selling",
+    "classification": "ELS 불완전판매",
+    "facts": "재투자 권유 시 이전 상품과 동일한 위험구조임을 고지하지 않고 '이번엔 더 안전하다'고 설명. 동일 유형 상품에서 반복 손실 발생.",
+    "outcome": "rejected",
+    "resolution_summary": "설명 기록·서명 확인 결과 절차상 하자 없음으로 기각",
+    "business_days": 22,
+    "closed_at": "2022-06-30"
+  },
+  {
+    "case_id": "C-2023-11456",
+    "product_en": "DLF loss",
+    "classification": "DLF 손실",
+    "facts": "해외 금리 연계 DLF를 안정추구형 고객에게 권유하며 원금손실 조건(배리어)을 축소 설명. 금리 급변으로 원금 대부분 손실 발생.",
+    "outcome": "partial",
+    "resolution_summary": "설명의무 일부 위반 인정, 배상비율 30% 지급",
+    "business_days": 39,
+    "closed_at": "2023-10-12"
+  },
+  {
+    "case_id": "C-2024-05123",
+    "product_en": "DLF loss",
+    "classification": "DLF 손실",
+    "facts": "고객이 예금 대체 상품으로 알고 가입했다고 주장하나, 판매 시 위험고지 서명 및 녹취 기록이 확인됨. 다만 상품구조 설명 시간이 5분 미만으로 짧았던 정황 있음.",
+    "outcome": "accepted",
+    "resolution_summary": "설명 충분성 부족 확인, 배상비율 50% 지급",
+    "business_days": 30,
+    "closed_at": "2024-05-20"
+  },
+  {
+    "case_id": "C-2022-09934",
+    "product_en": "fund mis-selling",
+    "classification": "펀드 설명부족",
+    "facts": "해외 부동산 펀드 판매 시 환매 제한 기간(락업)에 대한 설명 없이 '언제든 환매 가능'하다고 안내. 락업 기간 중 환매 요청이 거절되어 고객이 항의.",
+    "outcome": "partial",
+    "resolution_summary": "환매조건 설명 누락 일부 인정, 수수료 일부 환급",
+    "business_days": 26,
+    "closed_at": "2022-12-05"
+  },
+  {
+    "case_id": "C-2023-07331",
+    "product_en": "fund mis-selling",
+    "classification": "펀드 설명부족",
+    "facts": "액티브 펀드의 운용보수·성과보수 체계에 대한 설명이 상품설명서 열람 확인만으로 갈음됨. 고객은 구두 설명을 받지 못했다고 주장하나 서명 확인 기록 존재.",
+    "outcome": "rejected",
+    "resolution_summary": "설명확인서 서명 및 교부 기록 확인, 절차상 하자 없음으로 기각",
+    "business_days": 19,
+    "closed_at": "2023-06-21"
+  },
+  {
+    "case_id": "C-2024-05128",
+    "product_en": "fund mis-selling",
+    "classification": "펀드 설명부족",
+    "facts": "고령 고객에게 사모펀드를 권유하며 일반펀드 대비 위험도 차이를 축소 설명. 만기 전 기초자산 부실로 원금 손실 발생.",
+    "outcome": "partial",
+    "resolution_summary": "고령자 특별 설명절차 미준수 일부 인정, 배상비율 35% 지급",
+    "business_days": 33,
+    "closed_at": "2024-06-25"
+  },
+  {
+    "case_id": "C-2022-09110",
+    "product_en": "insurance claim denial",
+    "classification": "보험금 지급거절",
+    "facts": "고지의무 위반을 사유로 보험금 지급이 거절되었으나, 고객은 청약 당시 설계사에게 병력을 구두로 알렸다고 주장. 설계사 안내 기록이 불명확함.",
+    "outcome": "partial",
+    "resolution_summary": "설계사 고지수령 절차 미비 일부 인정, 보험금 20% 지급",
+    "business_days": 45,
+    "closed_at": "2022-08-05"
+  },
+  {
+    "case_id": "C-2024-11020",
+    "product_en": "insurance claim denial",
+    "classification": "보험금 지급거절",
+    "facts": "면책기간 중 발생한 질병을 이유로 보험금 지급이 거절됨. 약관상 면책기간 기산일에 대한 해석 차이로 고객이 이의 제기.",
+    "outcome": "rejected",
+    "resolution_summary": "약관상 면책기간 기산일 명확, 지급거절 정당으로 기각",
+    "business_days": 24,
+    "closed_at": "2024-12-30"
+  },
+  {
+    "case_id": "C-2023-03217",
+    "product_en": "insurance claim denial",
+    "classification": "보험금 지급거절",
+    "facts": "실손보험 청구 시 병원 진단명과 약관상 보장범위 해석 차이로 지급이 지연·거절됨. 유사 판례상 보장 범위에 해당한다는 의견이 존재.",
+    "outcome": "accepted",
+    "resolution_summary": "약관 해석상 보장 대상으로 판단, 보험금 전액 지급",
+    "business_days": 52,
+    "closed_at": "2023-05-10"
+  },
+  {
+    "case_id": "C-2022-04122",
+    "product_en": "credit card fee",
+    "classification": "신용카드 수수료",
+    "facts": "리볼빙 서비스 가입 시 수수료율에 대한 설명 없이 자동 전환 안내 문자만 발송. 고객이 고금리 수수료를 인지하지 못한 채 장기간 부과됨.",
+    "outcome": "accepted",
+    "resolution_summary": "가입 안내 절차 미흡 확인, 부과된 수수료 전액 환급",
+    "business_days": 18,
+    "closed_at": "2022-04-18"
+  },
+  {
+    "case_id": "C-2024-05119",
+    "product_en": "credit card fee",
+    "classification": "신용카드 과다수수료",
+    "facts": "해외 가맹점 결제 시 이중 환전 수수료가 부과됨. 카드 발급 시 관련 수수료 체계에 대한 고지가 약관에만 있었고 별도 설명이 없었음.",
+    "outcome": "partial",
+    "resolution_summary": "고지 방식 미흡 일부 인정, 수수료 일부 환급",
+    "business_days": 15,
+    "closed_at": "2025-05-20"
+  },
+  {
+    "case_id": "C-2021-10203",
+    "product_en": "loan interest complaint",
+    "classification": "대출금리 불만",
+    "facts": "변동금리 대출의 금리 인상 통지가 문자 1건으로만 이뤄져 고객이 인지하지 못했다고 주장. 약관상 통지 방법 요건은 충족된 것으로 확인.",
+    "outcome": "rejected",
+    "resolution_summary": "약관상 통지 요건 충족 확인, 절차상 하자 없음으로 기각",
+    "business_days": 20,
+    "closed_at": "2021-10-30"
+  },
+  {
+    "case_id": "C-2025-01010",
+    "product_en": "loan prepayment fee",
+    "classification": "대출 중도상환 수수료",
+    "facts": "중도상환수수료 면제 대상(정책자금 대환)임에도 일반 수수료가 부과됨. 시스템상 대환 여부 확인 누락이 원인으로 추정.",
+    "outcome": "accepted",
+    "resolution_summary": "시스템 확인 오류 인정, 수수료 전액 환급",
+    "business_days": 12,
+    "closed_at": "2025-02-05"
+  },
+  {
+    "case_id": "C-2024-05121",
+    "product_en": "deposit product mis-selling",
+    "classification": "예금상품 설명부족",
+    "facts": "특판 예금 가입 시 우대금리 조건(급여이체·자동이체 등)에 대한 설명 없이 표면금리만 강조 안내. 만기 시 우대금리 미적용으로 고객 항의.",
+    "outcome": "rejected",
+    "resolution_summary": "가입신청서에 우대조건 명시 확인, 절차상 하자 없음으로 기각",
+    "business_days": 16,
+    "closed_at": "2024-05-20"
+  },
+  {
+    "case_id": "C-2023-06642",
+    "product_en": "deposit product mis-selling",
+    "classification": "예금 만기 미이행",
+    "facts": "정기예금 만기 자동연장 특약에 대한 안내 없이 만기일이 도래해 무이자 기간이 발생. 고객은 만기 알림을 받지 못했다고 주장.",
+    "outcome": "partial",
+    "resolution_summary": "만기 안내 절차 미흡 일부 인정, 무이자 기간 이자 상당액 보전",
+    "business_days": 21,
+    "closed_at": "2023-08-02"
+  },
+  {
+    "case_id": "C-2022-07788",
+    "product_en": "variable insurance mis-selling",
+    "classification": "변액보험 불완전판매",
+    "facts": "변액보험을 저축성 예금과 유사한 상품으로 안내하며 원금손실 가능성 및 사업비 공제 구조를 설명하지 않음. 해지 시 환급금이 납입원금보다 크게 낮음을 확인.",
+    "outcome": "accepted",
+    "resolution_summary": "핵심 위험고지 누락 확인, 납입원금 기준 70% 배상",
+    "business_days": 47,
+    "closed_at": "2022-10-18"
+  },
+  {
+    "case_id": "C-2024-09341",
+    "product_en": "variable insurance mis-selling",
+    "classification": "변액보험 불완전판매",
+    "facts": "펀드 변경(스위칭) 절차와 수수료 체계에 대한 설명이 부족했다는 주장. 청약서상 관련 설명 확인란에 서명이 있었으나 상세 설명 여부는 확인 어려움.",
+    "outcome": "partial",
+    "resolution_summary": "설명 충분성 판단 애매, 사업비 상당액 일부 환급으로 조정",
+    "business_days": 36,
+    "closed_at": "2024-11-02"
+  },
+  {
+    "case_id": "C-2023-12078",
+    "product_en": "unfair sales practice",
+    "classification": "꺾기(구속성 상품 강요)",
+    "facts": "기업대출 승인 조건으로 계열 보험상품 가입을 사실상 강요받았다는 주장. 대출 실행일과 보험 가입일이 근접하나 자발적 가입 서류가 존재.",
+    "outcome": "partial",
+    "resolution_summary": "구속성 정황 일부 인정, 보험료 일부 환급 및 해지 지원",
+    "business_days": 40,
+    "closed_at": "2023-12-20"
+  },
+  {
+    "case_id": "C-2022-05512",
+    "product_en": "unsuitable recommendation",
+    "classification": "투자권유 부적정",
+    "facts": "은퇴자금 운용 목적을 밝힌 고객에게 단기 고위험 파생결합증권을 권유. 투자목적·기간과 상품 특성이 불일치함이 확인됨.",
+    "outcome": "accepted",
+    "resolution_summary": "투자목적 부적합 권유 확인, 배상비율 55% 지급",
+    "business_days": 37,
+    "closed_at": "2022-09-14"
+  },
+  {
+    "case_id": "C-2024-05130",
+    "product_en": "ELS mis-selling",
+    "classification": "ELS 불완전판매",
+    "facts": "안정추구형 고객에게 고위험 ELS를 판매하며 손실보전을 암시하는 구두 표현을 사용. 기초자산 급락으로 원금 상당액 손실 발생, 설명의무·적합성원칙 위반 소지.",
+    "outcome": "accepted",
+    "resolution_summary": "적합성원칙·설명의무 위반 확인, 배상비율 50% 지급",
+    "business_days": 31,
+    "closed_at": "2024-06-24"
+  },
+  {
+    "case_id": "C-2021-08890",
+    "product_en": "administrative inquiry",
+    "classification": "신용카드 분쟁",
+    "facts": "카드 부정사용 의심 거래에 대한 이의제기 처리 지연 문의. 법률 분쟁이라기보다 처리 절차·기한 안내가 필요한 사안.",
+    "outcome": "accepted",
+    "resolution_summary": "이의제기 처리절차 안내 후 임시환급 진행으로 종결",
+    "business_days": 9,
+    "closed_at": "2021-09-02"
+  }
+]

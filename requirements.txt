@@ -9,3 +9,6 @@ sentence-transformers>=3,<6
 fastapi>=0.115,<1
 uvicorn[standard]>=0.30,<1
 httpx>=0.27,<1
+# 내부 민원 유사사례 검색(internal_case_search.py, build_internal_case_index.py) — ChromaDB.
+# 기본 임베딩은 chromadb 내장(로컬 ONNX, 키 불필요)이라 이 패키지만 있으면 오프라인 동작.
+chromadb>=0.5,<1
