@@ -15,6 +15,9 @@ venv/
 # law.go.kr 수집 캐시·색인 체크포인트 (collect_corpus.py / build_index.py 산출물 — 재현 가능)
 data/
 
+# 내부 민원 유사사례 ChromaDB 영속 저장소 (build_internal_case_index.py 산출물 — 재현 가능)
+chroma_internal_cases/
+
 # 프론트엔드(Vite/React) — 의존성은 커밋하지 않는다. 빌드 산출물(ui/)은 시연 편의를 위해 커밋 유지.
 frontend/node_modules/
 frontend/.vite/
