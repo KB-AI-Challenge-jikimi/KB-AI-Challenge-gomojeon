@@ -62,6 +62,18 @@ CREATE TABLE IF NOT EXISTS cases (
     closed_at TEXT
 );
 
+CREATE TABLE IF NOT EXISTS checklist_items (
+    item_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    case_id TEXT NOT NULL REFERENCES cases(case_id),
+    n INTEGER NOT NULL,
+    item TEXT NOT NULL,
+    legal_basis TEXT,
+    source TEXT,
+    done INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    UNIQUE(case_id, n)
+);
+
 CREATE TABLE IF NOT EXISTS review_items (
     item_id INTEGER PRIMARY KEY AUTOINCREMENT,
     case_id TEXT NOT NULL REFERENCES cases(case_id),
@@ -199,12 +211,50 @@ def create_case(conn, case_id, customer_id, *, product=None, product_en=None, cl
     add_ledger_event(conn, case_id, "intake", {"customer_id": customer_id})
 
 
+# ---- 검토 계획 (대기 상태 포함) ------------------------------------------------
+# agent.py의 self.checklist(계획, done 플래그 포함)에 대응 — self.ledger(판정 결과)에
+# 대응하는 review_items와는 별개 테이블. (case_id, n)으로만 느슨하게 연결한다(강한 FK 없음).
+
+def create_checklist(conn, case_id, items: list[dict[str, Any]]) -> None:
+    """items: [{"n":1, "item":..., "legal_basis":..., "source":...}, ...] — 접수 시(LLM #0 직후) 한 번에."""
+    now = _now()
+    conn.executemany(
+        "INSERT INTO checklist_items (case_id, n, item, legal_basis, source, done, created_at) "
+        "VALUES (?, ?, ?, ?, ?, 0, ?)",
+        [(case_id, it["n"], it["item"], it.get("legal_basis"), it.get("source"), now) for it in items],
+    )
+    conn.commit()
+
+
+def mark_checklist_item_done(conn, case_id, n) -> None:
+    conn.execute("UPDATE checklist_items SET done = 1 WHERE case_id = ? AND n = ?", (case_id, n))
+    conn.commit()
+
+
+def get_checklist(conn, case_id) -> list[dict[str, Any]]:
+    rows = conn.execute(
+        "SELECT * FROM checklist_items WHERE case_id = ? ORDER BY n", (case_id,)
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def remaining_count(conn, case_id) -> int:
+    """판정 안 난 항목 수 — agent.py의 _remaining()과 동일 개념. 종결 전 완결성 게이트에 쓸 수 있다."""
+    row = conn.execute(
+        "SELECT COUNT(*) AS c FROM checklist_items WHERE case_id = ? AND done = 0", (case_id,)
+    ).fetchone()
+    return row["c"]
+
+
+# ---- 판정 결과 ----------------------------------------------------------------
+
 def add_review_item(conn, case_id, n, item, legal_basis, verdict, ko, detail, critic_verdict=None) -> None:
     conn.execute(
         "INSERT INTO review_items (case_id, n, item, legal_basis, verdict, ko, detail, critic_verdict, created_at) "
         "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (case_id, n, item, legal_basis, verdict, ko, detail, critic_verdict, _now()),
     )
+    mark_checklist_item_done(conn, case_id, n)  # 해당 계획 항목이 있으면 done=1로(없으면 조용히 no-op)
     add_ledger_event(conn, case_id, "review_item_recorded", {"n": n, "verdict": verdict})
 
 

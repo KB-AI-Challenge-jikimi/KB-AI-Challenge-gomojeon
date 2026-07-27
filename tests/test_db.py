@@ -111,6 +111,37 @@ def test_notification_settings_upsert(tmp_path: Path) -> None:
     assert settings[0]["enabled"] == 0
 
 
+def test_checklist_pending_then_marked_done_via_review_item(tmp_path: Path) -> None:
+    conn = _fresh_conn(tmp_path)
+    db.create_customer(conn, "김지은", "jieun@example.com", "pw1234", customer_id="CUST-1")
+    db.create_case(conn, "C-1", "CUST-1", product_en="ELS mis-selling", received_at="2024-01-01")
+
+    db.create_checklist(conn, "C-1", [
+        {"n": 1, "item": "적합성원칙 위반 여부", "legal_basis": "금소법 제17조", "source": "금소법#제17조"},
+        {"n": 2, "item": "설명의무 이행 여부", "legal_basis": "금소법 제19조", "source": "금소법#제19조"},
+    ])
+    assert db.remaining_count(conn, "C-1") == 2
+    checklist = db.get_checklist(conn, "C-1")
+    assert [item["done"] for item in checklist] == [0, 0]
+
+    # 1번만 판정 완료 → add_review_item이 checklist_items.done도 자동으로 갱신해야 한다
+    db.add_review_item(conn, "C-1", 1, "적합성원칙 위반 여부", "금소법 제17조", "위반", "요지", "상세")
+
+    assert db.remaining_count(conn, "C-1") == 1
+    checklist = db.get_checklist(conn, "C-1")
+    assert [item["done"] for item in checklist] == [1, 0]
+
+
+def test_mark_checklist_item_done_is_noop_without_matching_plan_row(tmp_path: Path) -> None:
+    conn = _fresh_conn(tmp_path)
+    db.create_customer(conn, "김지은", "jieun@example.com", "pw1234", customer_id="CUST-1")
+    db.create_case(conn, "C-1", "CUST-1", product_en="ELS mis-selling", received_at="2024-01-01")
+
+    # create_checklist를 안 부른 케이스(계획 없이 바로 판정) — 에러 없이 조용히 넘어가야 한다
+    db.add_review_item(conn, "C-1", 1, "적합성원칙 위반 여부", "금소법 제17조", "위반", "요지", "상세")
+    assert db.get_checklist(conn, "C-1") == []
+
+
 def test_notification_settings_shared_table_customer_and_staff(tmp_path: Path) -> None:
     conn = _fresh_conn(tmp_path)
     db.create_customer(conn, "김지은", "jieun@example.com", "pw1234", customer_id="CUST-1")

@@ -55,6 +55,15 @@ def seed() -> None:
         facts="안정추구형 고객에게 원금손실형 ELS를 권유하며 손실 가능성 설명 없이 원금 보장처럼 안내함.",
         due_date="2025-07-31", assigned_staff_id=staff1, received_at="2025-06-01",
     )
+    db.create_checklist(conn, "C-2025-06-001", [
+        {"n": 1, "item": "적합성원칙 위반 여부", "legal_basis": "금융소비자보호법 제17조", "source": "금융소비자보호법#제17조"},
+        {"n": 2, "item": "설명의무 이행 여부", "legal_basis": "금융소비자보호법 제19조", "source": "금융소비자보호법#제19조"},
+        {"n": 3, "item": "부당권유 여부", "legal_basis": "금융소비자보호법 제21조", "source": "금융소비자보호법#제21조"},
+        {"n": 4, "item": "판매 녹취·서류 확인", "legal_basis": "금융상품 판매 감독기준", "source": "금융상품 판매 감독기준"},
+        {"n": 5, "item": "유사 분쟁조정 사례 대비", "legal_basis": "금융분쟁조정위원회 결정사례", "source": "금융분쟁조정위원회 결정사례"},
+        {"n": 6, "item": "손해배상 비율 산정", "legal_basis": "분쟁조정 기준", "source": "분쟁조정 기준"},
+    ])
+    # 1·2번만 판정 완료 — 3~6번은 대기 상태(done=0)로 남아 "진행 중" 사건을 그대로 보여준다.
     db.add_review_item(conn, "C-2025-06-001", 1, "적합성원칙 위반 여부", "금융소비자보호법 제17조",
                         "위반", "적합성원칙 위반 확인", "안정추구형 고객에 고위험 ELS 권유", critic_verdict="PASS")
     db.add_review_item(conn, "C-2025-06-001", 2, "설명의무 이행 여부", "금융소비자보호법 제19조",
@@ -72,6 +81,9 @@ def seed() -> None:
         facts="예금 상담을 위해 방문한 고객에게 고위험 DLF를 권유한 건.",
         due_date="2023-12-15", assigned_staff_id=staff2, received_at="2023-10-12",
     )
+    db.create_checklist(conn, "C-2023-11456", [
+        {"n": 1, "item": "설명의무 이행 여부", "legal_basis": "금융소비자보호법 제19조", "source": "금융소비자보호법#제19조"},
+    ])
     db.add_review_item(conn, "C-2023-11456", 1, "설명의무 이행 여부", "금융소비자보호법 제19조",
                         "위반", "설명의무 위반 인정", "예금과 유사한 안전 상품으로 오인", critic_verdict="PASS")
     db.close_case(conn, "C-2023-11456", outcome="partial", closed_at="2023-11-25")
