@@ -33,9 +33,11 @@ export default function Landing() {
           </button>
         </div>
 
-        <button className="btn block" style={{ maxWidth: 320, margin: '18px auto 0' }} onClick={() => nav('/login')}>
-          🔑 로그인
-        </button>
+        <div className="landing-login-wrap">
+          <button className="landing-login" onClick={() => nav('/login')}>
+            <span>🔑</span> 로그인
+          </button>
+        </div>
 
         <p className="landing-foot">
           접수하신 민원의 처리 단계와 결과는 민원인 포털 진행현황에서 언제든 확인하실 수 있습니다.
